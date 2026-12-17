@@ -50,7 +50,7 @@ The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 ```
 
-Used in: `agent_docs/motion.md`, `.claude/skills/motion-craft/`, `.claude/skills/motion-review/`, `.claude/skills/stress-ui/`, `.claude/skills/ui-research/`, `.claude/agents/motion-reviewer.md`, and the touch, layout-shift and theming lines in `agent_docs/interface-guidelines.md` (from `mobile-native`, `fix-layout-shift` and `apple-design`) with the matching `slop-scan.sh` checks.
+Used in: `agent_docs/motion.md`, `.claude/skills/motion-craft/`, `.claude/skills/motion-review/`, `.claude/skills/stress-ui/`, `.claude/skills/ui-research/`, `.claude/agents/motion-reviewer.md`, and the touch, layout-shift and theming lines in `agent_docs/interface-guidelines.md` (from `mobile-native`, `fix-layout-shift` and `apple-design`) with the matching `slop-scan.sh` checks. `agent_docs/motion.md` §4, §6, §8 and §9 also draw on `animation-performance`, `interrupt-ui`, `remove-animations`, `choreograph`, `gestures` and `emil-design-eng`.
 
 ---
 

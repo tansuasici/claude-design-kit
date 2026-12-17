@@ -21,17 +21,20 @@ Values: `agent_docs/motion.md`.
 3. **Responsive easing**: ease-out or a strong custom curve; ease-in on UI is a block.
 4. **Sub-300ms UI**: slower needs a stated reason.
 5. **Origin and physics**: popovers scale from the trigger (modals stay centered); enter from `scale(0.95)` or so, never `scale(0)`.
-6. **Interruptible**: transitions or springs for rapid or gesture motion; not keyframes.
+6. **Interruptible**: transitions or springs for rapid or gesture motion; not keyframes. Run the interrupt test in `motion.md` §6 where you can observe it.
 7. **GPU-only**: transform and opacity; no layout properties.
 8. **Accessible**: reduced motion honoured (gentler, not zero); hover gated by `(hover: hover) and (pointer: fine)`.
 9. **Asymmetric**: deliberate phases are slow, system responses snap.
 10. **Cohesive**: matches `DESIGN_MAP.md → Character` and the rest of the product.
 
 ## Flag on sight
-`transition: all` · `scale(0)` · `ease-in` on UI · animation on a keyboard or 100+/day action · UI duration over 300ms with no reason · center origin on an anchored popover · keyframes on toasts or toggles · animated layout properties · Framer `x`/`y`/`scale` shorthands under load · a parent CSS variable driving child transforms · missing reduced motion · ungated `:hover` motion · symmetric hold or press timing · everything entering at once.
+`transition: all` · `scale(0)` · `ease-in` on UI · animation on a keyboard or 100+/day action · UI duration over 300ms with no reason · center origin on an anchored popover · keyframes on toasts or toggles · animated layout properties · Framer `x`/`y`/`scale` shorthands under load · a parent CSS variable driving child transforms · missing reduced motion · ungated `:hover` motion · symmetric hold or press timing · everything entering at once · uniform stagger · a parent entrance plus staggered children · `isAnimating` guards · `mode="wait"` on a view swap · keyframes on anything a gesture touches · `setState` per frame.
 
 ## Fix preference (earlier beats later)
 1. Delete → 2. Reduce → 3. Fix easing → 4. Fix origin/physics → 5. Make interruptible → 6. Move to GPU → 7. Asymmetric timing → 8. Polish (stagger, blur-masked crossfade, `@starting-style`) → 9. Accessibility and cohesion.
+
+## Before you recommend "Delete"
+Removal isn't find-and-replace. Remove the hidden start state with the animation (`opacity: 0` from `forwards` keyframes, `initial={{ opacity: 0 }}`, a reveal class waiting for an observer), or the element stays invisible. Remove code that waits for it (`onAnimationEnd`, `transitionend`, `onExitComplete`, timeouts sized to a duration) and move focus that was timed after it. If a `layout`/FLIP animation goes, check it wasn't hiding a layout shift. Update tests that wait on animation classes.
 
 ## Output (both parts required)
 
