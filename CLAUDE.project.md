@@ -19,3 +19,4 @@
 
 ## Project hooks
 - Project-specific hooks live in `.claude/hooks/project/` and are wired separately.
+- `.claude/hooks/project/slop-patterns.txt` holds this project's own slop-scan checks (`regex<TAB>message` per line), usually written by `/learn-taste`.
