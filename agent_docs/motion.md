@@ -28,6 +28,16 @@ If the task needs a *component* (toast, drawer, menu), use an accessible primiti
 - Never use `transition: all`. Name the properties (`transition-colors`, `transition-[transform,opacity]`).
 - Animated blur stays small (under ~20px). Use `will-change` only after you've seen an actual problem.
 - In Motion/Framer, prefer the full `transform` string over `x`/`y`/`scale` shorthands for motion that runs while the page is busy.
+- Budget: 16.7ms a frame at 60Hz, **8ms at 120Hz** (most phones). Design against the smaller number.
+
+| Tier | Properties | Cost |
+|---|---|---|
+| Composite only | `transform`, `opacity` | Cheapest |
+| Paint + composite | `box-shadow`, `border-radius`, `color`, `background` | A redraw every frame |
+| Layout + paint + composite | `width`, `height`, `padding`, `margin`, `top`, `left` | Re-measures, and moves the things around it |
+
+- Drop a tier when you can: size → `scale()`, position → `translate()`, an animated `box-shadow` → `filter: drop-shadow()` (composited in Chrome; measure elsewhere).
+- Never animate through React state: a `setState` per frame (in `requestAnimationFrame`, `pointermove`, `scroll` or drag handlers) re-renders every frame. Write `transform` on the element or use a motion value.
 
 ## 5. Easing and duration
 
@@ -52,7 +62,7 @@ If the task needs a *component* (toast, drawer, menu), use an accessible primiti
 | Tooltips, small popovers | 125–200ms |
 | Dropdowns, selects | 150–250ms |
 | Modals, drawers | 200–300ms |
-| Stagger between items | 30–60ms, at most ~6 items |
+| Stagger between items | 30–60ms, total under ~300ms (see §8) |
 | Marketing and explanatory | longer if needed |
 
 **Product UI stays under 300ms.** 300–500ms is allowed only for page entrances on landing pages and first-load moments, never on repeated interactions.
@@ -63,7 +73,19 @@ Rise distance on enter: 6–12px. Press scale: 0.97–0.98. Exits can be faster 
 ## 6. Interruption and exit
 - Anything that can fire twice in a second (toasts, toggles) uses **transitions, not keyframes**. Transitions retarget; keyframes restart.
 - Exit the way it entered.
-- Use asymmetric timing where the user is deciding: the deliberate phase is slow (hold-to-confirm), the system response is snappy.
+- Use asymmetric timing where the user is deciding: the deliberate phase is slow (hold-to-confirm, `linear` because it shows time passing), the system response is snappy (`ease-out` snap-back on early release).
+- Interrupt test: close it while it opens and open it while it closes; toggle it five times in a second (it ends in the last state); press Escape halfway (it closes, focus returns to the trigger); click the page behind while it closes (the click goes through).
+
+| What you see | Cause | Fix |
+|---|---|---|
+| Jumps to fully open, then closes | `@keyframes` restart from frame one | A transition between two states, `@starting-style` or a `data-mounted` attribute for the entry |
+| Restarts from zero on every click | A changing `key`, or `initial` applied again | Keep it mounted and change its state |
+| Clicks do nothing until it's done | An `isAnimating` guard | Delete the guard |
+| New content waits for the old to leave | `AnimatePresence mode="wait"` | `mode="popLayout"` or `"sync"` |
+| Page stays blocked after closing | The overlay catches clicks while fading | `pointer-events: none` as soon as it starts closing |
+| Vanishes or sticks after quick toggles | A stale timeout or `animationend` | Cancel it on every change; check current state before unmounting |
+
+- Tooltips: delay the first one; once one is open, adjacent ones open instantly with no animation.
 
 ## 7. Accessibility and pointer gating
 These ship **with** the animation, never as a follow-up.
@@ -77,6 +99,23 @@ These ship **with** the animation, never as a follow-up.
 ```
 Reduced motion means fewer and gentler animations, not zero: keep opacity and color, drop movement.
 Autoplaying motion longer than 5s next to other content needs a pause, stop or hide control.
+
+## 8. Several elements at once
+- **Cast roles first.** One **lead** (moves first, travels most), **support** (shorter, smaller motion), **decoration** (fades in place, or nothing), **static** (everything else). If two things want to be the lead, that's a hierarchy problem motion can't fix.
+- **One entrance per container.** If the panel slides in, its content is already there. Never animate a parent's entrance and stagger its children.
+- **Together by default.** Parts of one object start together in one timing family. Order without meaning is just delay.
+- **Stagger only when order means something**, never on menus, list rows or anything keyboard-driven. Vary it by importance, not a uniform metronome; stagger the first handful and let the rest arrive with the last.
+- **Leaving frees the space at once**, so siblings close the gap while it fades (`AnimatePresence mode="popLayout"`, or `position: absolute` at its current spot). A view swap is a crossfade, not wait-then-enter.
+- **Direction follows the action.** Forward enters from the right, back from the left. Exits are simultaneous, shorter, and leave the way they came; no reverse stagger.
+- Nothing waits on choreography: every element is clickable as soon as it's visible.
+
+## 9. Gestures
+- **Track phase** (pointer down): the element follows the pointer 1:1, no easing, no spring. Write `transform` on the dragged element (not a CSS variable on a parent), and use `setPointerCapture` so the drag survives leaving the element. Past a boundary, rubber-band (a fraction of the distance) instead of stopping dead.
+- **Release phase**: a spring seeded with the release velocity, or a CSS transition for a CSS-only component. Never a keyframe on anything a gesture can touch.
+- **Dismiss on distance or velocity**: past ~40–50% of travel, or a fast flick. Distance-only thresholds ignore flicks. A failed gesture snaps back fast.
+- **Bounce only after a drag** (force was applied); the same element closed by a button gets none.
+- **Linked values** (overlay opacity, the page scaling behind) derive from drag progress, not separate animations, so they stay in step when the user reverses.
+- Durations stay within §5; use an accessible primitive for drawers and sheets before hand-rolling one (§3).
 
 ## Never ship
 | Never | Instead |
@@ -92,4 +131,6 @@ Autoplaying motion longer than 5s next to other content needs a pause, stop or h
 | Ungated `:hover` motion | `@media (hover: hover) and (pointer: fine)` |
 | Missing reduced-motion handling | A gentler variant |
 | `animate-pulse` / `animate-ping` on non-live things | Static |
-| Everything entering at once | A 30–60ms stagger, or one entrance only |
+| Everything entering at once | One entrance per container; a varied stagger only where order means something (§8) |
+| Uniform stagger, or a parent entrance plus staggered children | Roles and one entrance (§8) |
+| `isAnimating` guards, `mode="wait"` on a view swap | Interruptible transitions, `popLayout` (§6) |
