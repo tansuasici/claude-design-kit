@@ -11,6 +11,8 @@
 #   - Emoji as icons      — emoji characters in markup
 #   - Hype copy           — supercharge, seamless, unlock, magic, revolutionize, game-changing
 #   - Heavy display type  — font-black / font-extrabold / font-weight 800–900
+#   - Zoom disabled       — user-scalable=no / maximum-scale=1 in the viewport meta
+#   - 100vh               — overflows on mobile; 100dvh (app shell) or 100svh (hero)
 # In DESIGN_MAP.md it flags banned character words (clean, modern, sleek,
 # minimal, premium, intuitive, seamless) under `## Character`.
 #
@@ -97,6 +99,8 @@ else:
         (re.compile(r"\banimate-(pulse|ping)\b"), "ambient pulse/ping (only for live status)"),
         (re.compile(r"\bfont-(black|extrabold)\b|font-weight\s*:\s*(800|900)\b"), "heavy display weight (use 400/500, 600 max)"),
         (re.compile(r"<h[1-3]\b[^>]*\bfont-bold\b"), "bold heading (headings take 400/500, 600 max)"),
+        (re.compile(r"user-scalable\s*=\s*(no|0)\b|maximum-scale\s*=\s*1(\.0+)?(?![\d.])", re.I), "zoom disabled (accessibility failure; make inputs 16px instead)"),
+        (re.compile(r"(?<![\w.-])100vh\b"), "100vh (use 100dvh for an app shell, 100svh for a hero)"),
     ]
     hype = re.compile(r"\b(supercharge[sd]?|seamless(ly)?|unlock(s|ing)?|magic(al|ally)?|revolutioni[sz]e[sd]?|game-?changing)\b", re.I)
     # Copy only: JSX/HTML text between tags, and string literals. Identifiers like onClick={unlock} are code.
