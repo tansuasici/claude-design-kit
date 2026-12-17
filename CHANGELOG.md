@@ -6,6 +6,22 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 From 0.2.2 on, release-please writes each entry from the conventional commits
 merged since the last release.
 
+## [0.2.4](https://github.com/tansuasici/claude-design-kit/compare/v0.2.3...v0.2.4) (2026-12-17)
+
+
+### Features
+
+* **skills:** add /ui-research for prior art before building ([#18](https://github.com/tansuasici/claude-design-kit/issues/18)) ([6031199](https://github.com/tansuasici/claude-design-kit/commit/6031199))
+* **skills:** add /learn-taste and project slop-scan checks ([#21](https://github.com/tansuasici/claude-design-kit/issues/21)) ([d3bd104](https://github.com/tansuasici/claude-design-kit/commit/d3bd104))
+
+
+### Documentation
+
+* **guidelines:** mobile touch, post-load layout shift, theming prefs; slop-scan warns on disabled zoom and `100vh` ([#19](https://github.com/tansuasici/claude-design-kit/issues/19)) ([3c89ab2](https://github.com/tansuasici/claude-design-kit/commit/3c89ab2))
+* **motion:** cost tiers, interrupt test, choreography, gestures ([#20](https://github.com/tansuasici/claude-design-kit/issues/20)) ([e901e46](https://github.com/tansuasici/claude-design-kit/commit/e901e46))
+* **direction:** options for one component, inside the direction ([#22](https://github.com/tansuasici/claude-design-kit/issues/22)) ([f22d9e5](https://github.com/tansuasici/claude-design-kit/commit/f22d9e5))
+* local `npm run validate` and RELEASING.md ([#17](https://github.com/tansuasici/claude-design-kit/issues/17)) ([b2b0904](https://github.com/tansuasici/claude-design-kit/commit/b2b0904))
+
 ## [0.2.3](https://github.com/tansuasici/claude-design-kit/compare/v0.2.2...v0.2.3) (2026-11-18)
 
 
