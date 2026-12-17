@@ -163,6 +163,7 @@ All three run on Opus and leave their findings in `.hook-state/agent-handoff.md`
 | `/interface-check` | Interface guidelines review (keyboard, focus, forms, layout, content, performance) as a Blocker / Major / Minor table. |
 | `/motion-craft` | Adding an animation: frequency gate, purpose, cheapest tool, guards. |
 | `/motion-review` | Reviewing existing motion: Before / After / Why table and a Block or Approve verdict. |
+| `/ui-research` | Before building a component or interaction: opens the best products, an open-source implementation and the ARIA pattern, checks what they really do, and ends with one recommendation with sources. |
 | `/stress-ui` | Breaks a component with empty, long, many, slow, failing and RTL inputs. |
 | `/brand-method` | Logo, type and color system from a brand intake, with a reflex test. |
 | `/logo` | Logo mark, wordmark or app icon as real SVG files: three directions, a proof sheet, gates, and exports for web, iOS and Android. |
@@ -178,7 +179,7 @@ CLAUDE.project.md         your project overlay (never touched by upgrades)
 linear.md                 open work: Now / Next / Later
 agent_docs/               slop-signs, tokens, motion, interface-guidelines,
                           direction, brand-identity, sections
-.claude/skills/           10 user-invocable skills
+.claude/skills/           11 user-invocable skills
 .claude/agents/           3 review agents
 .claude/hooks/            6 hooks + lib/
 .claude/settings.json     hook wiring and permissions

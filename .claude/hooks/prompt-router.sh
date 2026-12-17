@@ -54,6 +54,11 @@ if has '(app|play) ?store( listing)? screenshots?|store screenshots?|screenshots
   append "[Store screenshots] Use /store-screenshots: copy before layout, one idea per slide, look from DESIGN_MAP.md, real captures only. Ratings, user counts, awards and press come from the user or are marked [NEEDS PROOF]. Look at every export at ~160px wide. Never upload to a store."
 fi
 
+# UI research
+if has 'how do (the )?(best|other|top) (apps?|products?|sites?) (do|handle|solve)|prior art|(ui|ux) research|research (the|a|this|how)|references? for (the|a|this|our)|inspiration for'; then
+  append "[UI research] Use /ui-research: open the real products, one open-source implementation and the ARIA pattern; every finding says how you know it (measured, read in source, documented, screenshot). Take the reason, not the look. End with one recommendation."
+fi
+
 # Brand
 if has 'brand(ing)?|palettes?|colou?r (scheme|palette)s?|typefaces?|font pair(s|ing)?|visual identity'; then
   append "[Brand] Brand changes need the user's approval. Use /brand-method: sets differ on ≥2 axes, a reflex test against AI defaults, then stop for the user to pick. Claims about contrast are measured or labelled as estimates."

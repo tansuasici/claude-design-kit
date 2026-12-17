@@ -28,6 +28,7 @@
 .claude/skills/store-screenshots/fetch-editor.sh
 .claude/skills/store-screenshots/sizes.md
 .claude/skills/stress-ui/SKILL.md
+.claude/skills/ui-research/SKILL.md
 .gitignore
 .kit-manifest
 AGENTS.md

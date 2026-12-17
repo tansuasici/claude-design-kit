@@ -50,7 +50,7 @@ The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 ```
 
-Used in: `agent_docs/motion.md`, `.claude/skills/motion-craft/`, `.claude/skills/motion-review/`, `.claude/skills/stress-ui/`, `.claude/agents/motion-reviewer.md`.
+Used in: `agent_docs/motion.md`, `.claude/skills/motion-craft/`, `.claude/skills/motion-review/`, `.claude/skills/stress-ui/`, `.claude/skills/ui-research/`, `.claude/agents/motion-reviewer.md`.
 
 ---
 
