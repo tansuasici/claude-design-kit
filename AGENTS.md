@@ -53,7 +53,7 @@ Every piece of design work runs **Brief → Direction → Build → Audit**.
 
 1. **Brief.** Find out what this is, who it is for, and what it has to make them feel or do. Inventory the things that belong only to this subject: its materials, its vocabulary, its numbers, its artefacts. If the brief is thin, ask. Do not invent the product. (`/design-brief`)
 2. **Direction.** Write a short, opinionated direction *before* writing CSS: character in plain words, a world to borrow from, the one signature move, and the token set that follows from them. Run the competitor test and the idea sentence. **Then stop and get the user's agreement.** (`/direction`)
-3. **Build.** Implement against the direction. Every token you introduce has to be named in the map or added to it. Reuse the project's existing components and scale before adding new ones.
+3. **Build.** Implement against the direction. Every token you introduce has to be named in the map or added to it. Reuse the project's existing components and scale before adding new ones. For a component or interaction other products already solve (command menu, undo, inline editing), run `/ui-research` first.
 4. **Audit.** **Look** at the result: screenshots at three widths, light and dark, keyboard only. Then run the audits: slop signs (`/slop-audit`), interface guidelines (`/interface-check`), motion (`/motion-review`), edge cases (`/stress-ui`). Fix findings, or log them in `linear.md`.
 
 If the build is drifting toward generic, STOP. Re-read the direction and re-plan; don't paper over it with effects.
@@ -140,8 +140,8 @@ Delegate audits to subagents (`design-critic`, `interface-reviewer`, `motion-rev
 ## Self-Improvement Loop
 When the user corrects a visual choice ("too heavy", "this isn't us", "no gradients"):
 1. Fix it.
-2. If the correction generalises, add it to `DESIGN_MAP.md → Don'ts` so it holds in future sessions.
-3. If it applies across projects, propose it as an addition to `agent_docs/slop-signs.md`.
+2. Before the session ends, run `/learn-taste`: it turns the corrections (including silent edits and rejections) into rules with their why, proposes where each goes (`DESIGN_MAP.md → Don'ts` or Tokens, `CLAUDE.project.md`, or a project slop-scan check), and writes only what the user approves.
+3. A rule that applies across projects is proposed as an addition to `agent_docs/slop-signs.md`, not written into the kit's files.
 
 ---
 

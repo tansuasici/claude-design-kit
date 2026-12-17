@@ -17,6 +17,7 @@
 .claude/skills/design-brief/SKILL.md
 .claude/skills/direction/SKILL.md
 .claude/skills/interface-check/SKILL.md
+.claude/skills/learn-taste/SKILL.md
 .claude/skills/logo/SKILL.md
 .claude/skills/logo/proof-sheet.html
 .claude/skills/logo/render.sh
@@ -28,6 +29,7 @@
 .claude/skills/store-screenshots/fetch-editor.sh
 .claude/skills/store-screenshots/sizes.md
 .claude/skills/stress-ui/SKILL.md
+.claude/skills/ui-research/SKILL.md
 .gitignore
 .kit-manifest
 AGENTS.md

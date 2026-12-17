@@ -43,6 +43,10 @@ Each rule is phrased so you can check it. `/interface-check` goes through these 
 - Hover effects are gated behind `@media (hover: hover) and (pointer: fine)`. Nothing important is available only on hover.
 - During a drag, disable text selection and mark dragged elements `inert`.
 - Use `overscroll-behavior: contain` in modals, drawers and sheets.
+- Never disable zoom (`user-scalable=no`, `maximum-scale=1`): it's an accessibility failure. iOS zooms into inputs under 16px; fix the font size instead.
+- Press feedback lands on press, not release: style `:active` (and use `pointerdown` in JS only for visual feedback; the action still runs on `click`). Add `touch-action: manipulation` to tappable controls.
+- If you set `-webkit-tap-highlight-color: transparent`, every tappable element needs its own `:active` state, because you just removed the only feedback the browser gave.
+- Full-height layouts: `100dvh` for app shells and bottom-pinned UI, `100svh` for a hero (stable while the URL bar collapses). Plain `100vh` overflows on mobile when the browser chrome is visible.
 
 ## Animation
 See `agent_docs/motion.md`. In short: honour `prefers-reduced-motion`; animate compositor properties (transform, opacity); never use `transition: all`; animations can be interrupted; set `transform-origin` to where the motion starts.
@@ -51,7 +55,7 @@ See `agent_docs/motion.md`. In short: honour `prefers-reduced-motion`; animate c
 - Optical alignment beats mathematical alignment. Adjust by ±1px where an icon or glyph looks off.
 - Every element aligns to something deliberate: a grid, a baseline, an edge.
 - Check at mobile, laptop and ultra-wide widths, and at 200% zoom.
-- Respect safe areas (`env(safe-area-inset-*)`). Avoid unwanted scrollbars, and fix the overflow that causes them.
+- Respect safe areas (`env(safe-area-inset-*)`). The insets are `0` unless the viewport meta has `viewport-fit=cover`. Avoid unwanted scrollbars, and fix the overflow that causes them.
 - Let the browser size things (flex, grid, intrinsic sizing) rather than measuring in JS.
 
 ## Content and accessibility
@@ -72,13 +76,15 @@ See `agent_docs/motion.md`. In short: honour `prefers-reduced-motion`; animate c
 ## Performance
 - Lists with more than ~50 items are virtualised, or paginated.
 - Reserve space for images and embeds (`width`/`height` or `aspect-ratio`) so the layout doesn't shift.
+- Layout also shifts after load. Check that nothing moves when: a form shows errors, a label changes (Save → Saving…, Copy → Copied!), a counter, price or relative time updates, a link or tab is hovered (no bold, border or growth), a dialog opens and the scrollbar disappears (`scrollbar-gutter: stable`), an infinite list loads more, or a toast or banner appears.
 - Preload above-the-fold fonts and images. Lazy-load the rest.
 - Batch DOM reads and writes. Avoid layout reads in loops. Test with CPU and network throttling.
 - Keep input handlers cheap. Prefer uncontrolled inputs, or debounce expensive work.
 
 ## Dark mode and theming
 - Set `color-scheme: light dark` (or the scheme the page is in) on `<html>`, so scrollbars and native controls match.
-- Set `<meta name="theme-color">` to match the page background.
+- Set `<meta name="theme-color">` to match the page background, once per scheme (`media="(prefers-color-scheme: light)"` and `dark`); one value gives one of the modes the wrong status bar.
+- Honour `prefers-reduced-transparency: reduce` (make translucent surfaces solid, drop the blur) and `prefers-contrast: more` (near-solid backgrounds, a defined border).
 - Give native `<select>` options explicit colors on Windows dark mode.
 
 ## Hydration

@@ -26,7 +26,7 @@ Values: `agent_docs/motion.md`.
    - Durations: press 100–160ms · tooltip 125–200ms · dropdown 150–250ms · modal/drawer 200–300ms. UI stays under 300ms unless there's a stated reason.
    - Start from `scale(0.95–0.97)` plus `opacity: 0`, never `scale(0)`. Popovers use `transform-origin` at the trigger; modals stay centered.
    - Use transitions (which retarget) for anything that can fire twice a second. Keyframes are for predetermined sequences only.
-   - Stagger groups at 30–60ms, ~6 items max.
+   - Several elements: roles and one entrance per container first (`motion.md` §8); stagger 30–60ms only where order means something, varied, total under ~300ms.
 6. **Ship the guards with it.**
    - `@media (prefers-reduced-motion: reduce)`: keep opacity and color, drop movement.
    - `@media (hover: hover) and (pointer: fine)` around hover motion.
