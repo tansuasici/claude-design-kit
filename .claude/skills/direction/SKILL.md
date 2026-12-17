@@ -52,6 +52,9 @@ Live thing: …
 Tokens:    ramp … · accent … (contrast to verify) · type … · radius … · ease …
 ```
 
+## Options for one component
+When the direction is agreed and the user wants options for a single piece ("show me a few toasts"), don't reopen the direction. Build 2–3 variants inside it that differ on a named axis (layout, density, interaction model or motion, not character or palette), name them by what they are (never "Option A"), and show one at a time, full size, in real surrounding context, behind a dev-only switch like the `/stress-ui` toggle, with no animation on the swap. Give each one line on when it wins and what it costs, let the user pick, then delete the others. If two variants converge while you build them, cut one.
+
 ## Never
 - Pick the most familiar direction because it's safe. Pick the one that can carry something only this product has.
 - Use a style label ("glassmorphism", "bento", "brutalist") as a world.
