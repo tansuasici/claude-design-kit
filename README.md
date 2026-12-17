@@ -133,7 +133,7 @@ A copy of one of those kits from before this check doesn't stop: its `install.sh
 |---|---|---|
 | `session-start.sh` | SessionStart | Reports whether `DESIGN_MAP.md` is filled, shows Character and Signature, lists `linear.md → Now`. |
 | `prompt-router.sh` | UserPromptSubmit | Adds reminders for vague aesthetic asks, landing pages, page sections, motion, brand, forms and data UI. |
-| `slop-scan.sh` | PostToolUse (Edit/Write) | Warns on reflex gradients, `transition-all`, ambient pulse/ping, heavy display weights, emoji icons, hype copy, disabled zoom, `100vh`, and banned character words in `DESIGN_MAP.md`. |
+| `slop-scan.sh` | PostToolUse (Edit/Write) | Warns on reflex gradients, `transition-all`, ambient pulse/ping, heavy display weights, emoji icons, hype copy, disabled zoom, `100vh`, your project's own checks from `/learn-taste`, and banned character words in `DESIGN_MAP.md`. |
 | `motion-gate.sh` | PostToolUse (Edit/Write) | Warns on motion without a reduced-motion guard and on animated layout properties. |
 | `branch-protect.sh` | PreToolUse (Bash) | Blocks pushes to `main`/`master` and force-pushes. |
 | `block-dangerous-commands.sh` | PreToolUse (Bash) | Blocks destructive shell commands. |
@@ -164,6 +164,7 @@ All three run on Opus and leave their findings in `.hook-state/agent-handoff.md`
 | `/motion-craft` | Adding an animation: frequency gate, purpose, cheapest tool, guards. |
 | `/motion-review` | Reviewing existing motion: Before / After / Why table and a Block or Approve verdict. |
 | `/ui-research` | Before building a component or interaction: opens the best products, an open-source implementation and the ARIA pattern, checks what they really do, and ends with one recommendation with sources. |
+| `/learn-taste` | Turns this session's corrections into rules with their why (`DESIGN_MAP.md`, `CLAUDE.project.md` or a project slop-scan check), proposes them, and writes only what you approve. |
 | `/stress-ui` | Breaks a component with empty, long, many, slow, failing and RTL inputs. |
 | `/brand-method` | Logo, type and color system from a brand intake, with a reflex test. |
 | `/logo` | Logo mark, wordmark or app icon as real SVG files: three directions, a proof sheet, gates, and exports for web, iOS and Android. |
@@ -179,7 +180,7 @@ CLAUDE.project.md         your project overlay (never touched by upgrades)
 linear.md                 open work: Now / Next / Later
 agent_docs/               slop-signs, tokens, motion, interface-guidelines,
                           direction, brand-identity, sections
-.claude/skills/           11 user-invocable skills
+.claude/skills/           12 user-invocable skills
 .claude/agents/           3 review agents
 .claude/hooks/            6 hooks + lib/
 .claude/settings.json     hook wiring and permissions

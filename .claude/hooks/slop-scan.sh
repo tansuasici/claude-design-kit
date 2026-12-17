@@ -13,6 +13,9 @@
 #   - Heavy display type  — font-black / font-extrabold / font-weight 800–900
 #   - Zoom disabled       — user-scalable=no / maximum-scale=1 in the viewport meta
 #   - 100vh               — overflows on mobile; 100dvh (app shell) or 100svh (hero)
+#   - Project checks      — one `regex<TAB>message` per line in
+#                           .claude/hooks/project/slop-patterns.txt (written by
+#                           /learn-taste; kit upgrades never touch it)
 # In DESIGN_MAP.md it flags banned character words (clean, modern, sleek,
 # minimal, premium, intuitive, seamless) under `## Character`.
 #
@@ -55,10 +58,13 @@ fi
 # Without python3 the hook skips silently; it never reports a false "clean".
 command -v python3 >/dev/null 2>&1 || exit 0
 
-FINDINGS=$(python3 - "$FILE_PATH" "$MODE" <<'PY' 2>/dev/null || true
+ROOT="${CLAUDE_PROJECT_DIR:-$PWD}"
+PROJECT_PATTERNS="$ROOT/.claude/hooks/project/slop-patterns.txt"
+
+FINDINGS=$(python3 - "$FILE_PATH" "$MODE" "$PROJECT_PATTERNS" <<'PY' 2>/dev/null || true
 import re, sys
 
-path, mode = sys.argv[1], sys.argv[2]
+path, mode, patterns_path = sys.argv[1], sys.argv[2], sys.argv[3]
 try:
     src = open(path, encoding="utf-8", errors="replace").read()
 except OSError:
@@ -107,6 +113,19 @@ else:
     # Attribute values that are code, not copy (class names, routes, ids).
     code_attr = re.compile(r"\b(class(Name)?|href|src|to|id|key|name|type|role|data-[\w-]+)\s*=\s*(\"[^\"]*\"|\x27[^\x27]*\x27)")
     copy_parts = re.compile(">([^<>{}]+)<|>([^<>{}]+)$|^([^<>{}=;()]+)<|\"([^\"\n]*)\"|\x27([^\x27\n]*)\x27")
+    # Project checks from /learn-taste: "regex<TAB>message", "#" comments. A bad regex is skipped.
+    try:
+        for raw in open(patterns_path, encoding="utf-8", errors="replace"):
+            raw = raw.rstrip("\n")
+            if not raw.strip() or raw.lstrip().startswith("#") or "\t" not in raw:
+                continue
+            pat, msg = raw.split("\t", 1)
+            try:
+                rules.append((re.compile(pat), "project: " + msg.strip()))
+            except re.error:
+                pass
+    except OSError:
+        pass
     if mode == "markup":
         rules.append((re.compile("[\U0001F300-\U0001FAFF✨⚡✅❌⭐\U0001F680]"), "emoji as icon (use the icon set)"))
     for i, line in enumerate(lines, 1):
@@ -130,7 +149,6 @@ PY
 
 [ -z "$FINDINGS" ] && exit 0
 
-ROOT="${CLAUDE_PROJECT_DIR:-$PWD}"
 source "$HOOK_LIB/state-counter.sh"
 bump_counter "$ROOT/.hook-state/hook-firings.json" "slop-scan" 2>/dev/null || true
 

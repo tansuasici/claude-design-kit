@@ -140,8 +140,8 @@ Delegate audits to subagents (`design-critic`, `interface-reviewer`, `motion-rev
 ## Self-Improvement Loop
 When the user corrects a visual choice ("too heavy", "this isn't us", "no gradients"):
 1. Fix it.
-2. If the correction generalises, add it to `DESIGN_MAP.md → Don'ts` so it holds in future sessions.
-3. If it applies across projects, propose it as an addition to `agent_docs/slop-signs.md`.
+2. Before the session ends, run `/learn-taste`: it turns the corrections (including silent edits and rejections) into rules with their why, proposes where each goes (`DESIGN_MAP.md → Don'ts` or Tokens, `CLAUDE.project.md`, or a project slop-scan check), and writes only what the user approves.
+3. A rule that applies across projects is proposed as an addition to `agent_docs/slop-signs.md`, not written into the kit's files.
 
 ---
 
